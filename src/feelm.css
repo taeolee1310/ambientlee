@@ -130,6 +130,23 @@ h1 {
   font-size: 14px;
 }
 
+.facts__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin-block: -10px; /* 누르는 높이 44px은 두고 글줄은 왼쪽 이름과 맞춘다 */
+}
+
+.facts__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  color: inherit;
+  font-weight: 600;
+  text-underline-offset: 5px;
+}
+
 /* ---------- 기회, 문제와 가설, 성과: Figma ver4 12/11 ---------- */
 
 .chapter {
