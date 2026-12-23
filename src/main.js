@@ -289,6 +289,7 @@ const links = [{ title: "전체 프로젝트", href: "#works", note: "ALL" }];
 document.querySelectorAll(".works .work a[href]").forEach((a) => {
   links.push({ title: a.querySelector("h3").textContent, href: a.getAttribute("href"), out: a.target === "_blank" });
 });
+links.push({ title: "소개", href: "#about" });
 menuList.innerHTML = links
   .map(
     ({ title, href, note, out }, i) =>

@@ -17,18 +17,19 @@
     <link rel="stylesheet" href="/src/page.css" />
     <link rel="stylesheet" href="/src/style.css" />
     <link rel="stylesheet" href="/src/works.css" />
+    <link rel="stylesheet" href="/src/about.css" />
   </head>
   <body>
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">
       <span class="menu-button__label">MENU</span>
       <span class="menu-button__icon" aria-hidden="true"></span>
     </button>
-    <nav class="menu" id="menu" aria-label="프로젝트 메뉴" hidden>
+    <nav class="menu" id="menu" aria-label="메뉴" hidden>
       <ul class="menu__list"></ul>
     </nav>
 
     <main>
-      <section class="hero" id="hero" aria-label="소개">
+      <section class="hero" id="hero" aria-label="첫 화면">
         <div class="hero__gate">
           <div class="hero__media">
             <img class="hero__poster" src="/hero-poster.jpg" alt="" />
@@ -146,6 +147,44 @@
             <button type="button" data-move="-1" aria-label="이전 프로젝트"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6" /></svg></button>
             <p><b>1</b> / 6</p>
             <button type="button" data-move="1" aria-label="다음 프로젝트"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="about" id="about" aria-labelledby="about-title">
+        <div class="about__inner">
+          <h2 class="about__title" id="about-title">더하기보다 덜어내는 것이 본질에 가깝다고 믿습니다</h2>
+          <div class="about__body">
+            <div class="about__me">
+              <img src="/taeo.jpg" width="800" height="800" alt="이태오 프로필 사진" loading="lazy" />
+              <p class="about__name">이태오</p>
+              <p class="about__role">프로덕트 디자이너</p>
+            </div>
+            <div>
+              <div class="about__row">
+                <h3>일하는 태도</h3>
+                <ul class="about__list">
+                  <li><strong>헤매지 않는 담백한 화면</strong><p>정보 구조와 플로우를 분명히 짜서 사용자의 피로도를 줄입니다.</p></li>
+                  <li><strong>제로로 돌아가는 유연함</strong><p>더 나은 의견이 나오면 만든 것을 엎고, 빠르게 다시 시작합니다.</p></li>
+                </ul>
+              </div>
+              <div class="about__row">
+                <h3>수상</h3>
+                <ul class="about__list">
+                  <li><p class="about__prize">대상</p><strong>모나미 공모전</strong><p>15초 영상 부문</p></li>
+                  <li><p class="about__prize">동상</p><strong>천안 독립기념관 공모전</strong><p>영상 부문</p></li>
+                </ul>
+              </div>
+              <div class="about__row">
+                <h3>경험</h3>
+                <ul class="about__list about__history">
+                  <li><span>2026.10 - 2027.01</span><strong>원티드 커리어캠프 2기</strong><p>프로덕트 디자이너 (진행 중)</p></li>
+                  <li><span>2025.09 - 2026.01</span><strong>오즈코딩 부트캠프</strong><p>프로덕트 디자이너</p></li>
+                  <li><span>2024 - 2025</span><strong>렌탈 스튜디오</strong><p>공동 운영, 영상 프리랜서</p></li>
+                  <li><span>2020.12 - 2021.06</span><strong>문화공작소</strong><p>영상편집 PD</p></li>
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
       </section>
