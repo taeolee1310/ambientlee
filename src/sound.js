@@ -1,4 +1,5 @@
-// 배경 음악. 브라우저가 소리 자동 재생을 막으므로, 스피커 버튼을 눌러야 시작한다
+// 배경 음악. 들어오자마자 틀어 보고, 브라우저가 막으면 처음 누르는 순간 시작한다.
+// 스피커 버튼으로 끈 사람에게는 다음에 와도 먼저 틀지 않는다
 const SOUND = {
   tracks: ["/music/ocean-stillness.m4a", "/music/ocean-wave.m4a"], // 차례로 이어서 되풀이한다
   volume: 0.6, // 처음 음량(0~1)
@@ -9,7 +10,7 @@ const box = document.querySelector(".sound");
 const button = box.querySelector(".sound__button");
 const range = box.querySelector(".sound__range");
 const audio = new Audio();
-audio.preload = "none"; // 누르기 전에는 내려받지 않는다
+audio.preload = "none"; // 틀기 전에는 내려받지 않는다
 
 const KEY = "taeo-sound-volume-v1";
 let volume = SOUND.volume;
@@ -17,6 +18,17 @@ try {
   const saved = parseFloat(localStorage.getItem(KEY));
   if (saved > 0 && saved <= 1) volume = saved;
 } catch {}
+
+const OFF = "taeo-sound-off-v1";
+const remember = (off) => {
+  try {
+    if (off) localStorage.setItem(OFF, "1");
+    else localStorage.removeItem(OFF);
+  } catch {}
+};
+const wasOff = () => {
+  try { return localStorage.getItem(OFF) === "1"; } catch { return false; }
+};
 
 let on = false;
 let track = 0;
@@ -75,11 +87,13 @@ function fadeOut() {
 button.addEventListener("click", () => {
   if (on && volume > 0) {
     on = false;
+    remember(true);
     fadeOut();
     show();
     return;
   }
   if (!volume) volume = SOUND.volume; // 0까지 내린 뒤 다시 켜면 처음 음량으로
+  remember(false);
   play();
 });
 
@@ -87,6 +101,7 @@ button.addEventListener("click", () => {
 range.addEventListener("input", () => {
   volume = range.value / 100;
   if (volume) try { localStorage.setItem(KEY, volume); } catch {}
+  remember(!volume);
   if (!on && volume) play();
   else if (on) ramp(volume ** 2, 0.08);
   show();
@@ -115,3 +130,49 @@ new IntersectionObserver(([entry]) => box.classList.toggle("is-alone", !entry.is
 );
 
 show();
+
+/* ---------- 들어오면 바로 틀기 ---------- */
+
+const GESTURES = ["pointerdown", "pointerup", "keydown"];
+let trying = false;
+let swallow = false;
+
+async function autoplay() {
+  if (on || trying || document.hidden) return;
+  trying = true;
+  try {
+    setup();
+    const resumed = context.resume(); // 누른 순간에 바로 불러야 아이폰에서 허락된다
+    await audio.play();
+    await Promise.race([resumed, new Promise((done) => setTimeout(done, 400))]);
+    if (context.state === "running") {
+      disarm();
+      await play();
+    } else audio.pause();
+  } catch {
+    // 막혔다. 다음에 누를 때 다시 해 본다
+  }
+  trying = false;
+}
+
+function onGesture(e) {
+  if (box.contains(e.target)) return disarm(); // 음악 버튼을 직접 누르면 그 버튼에 맡긴다
+  if (e.type === "pointerdown") swallow = true;
+  autoplay();
+}
+
+// 음악을 켠 첫 클릭이 배경 영상까지 멈추지 않게 한 번만 막는다
+function onFirstClick(e) {
+  removeEventListener("click", onFirstClick, true);
+  if (swallow && e.target.closest(".hero") && !e.target.closest("a, button")) e.stopPropagation();
+}
+
+function disarm() {
+  GESTURES.forEach((type) => removeEventListener(type, onGesture, true));
+}
+
+if (!wasOff()) {
+  GESTURES.forEach((type) => addEventListener(type, onGesture, true));
+  addEventListener("click", onFirstClick, true);
+  autoplay();
+}
