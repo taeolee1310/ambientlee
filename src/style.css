@@ -1,0 +1,623 @@
+@font-face {
+  font-family: "Pretendard";
+  src: url("/feelm/pretendard.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  /* 색 */
+  --cream: #f5f0e0;
+  --deep: #29363a;
+  --black: #0b0f10;
+
+  /* 모션 */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-draw: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --font-name: "Playfair Display", "Times New Roman", serif;
+  --font-sub: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --edge: clamp(18px, 2.2vw, 40px); /* 화면 가장자리 여백 */
+
+  --font-ko: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+p {
+  margin: 0;
+}
+
+body {
+  background: var(--black);
+  color: var(--cream);
+}
+
+.hero {
+  position: relative;
+  cursor: pointer; /* 빈 곳을 누르면 재생과 멈춤이 바뀐다 */
+  height: 100vh;
+  height: 100svh;
+  min-height: 320px;
+  overflow: clip;
+  background: var(--black);
+}
+
+/* 영사기 떨림을 받는 판. 떨려도 가장자리가 비지 않게 살짝 크게 둔다 */
+.hero__gate,
+.hero__media,
+.hero__poster,
+.hero__video,
+.hero__vignette,
+.film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero__media {
+  inset: -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  animation: develop 1.2s var(--ease-out) both;
+}
+
+.hero__poster,
+.hero__video {
+  object-fit: cover;
+  object-position: 58% 50%;
+}
+
+.hero__video {
+  opacity: 0;
+  transition: opacity 1s linear;
+}
+
+.hero__video.is-ready {
+  opacity: 1;
+}
+
+.hero__vignette {
+  inset: -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  background:
+    linear-gradient(rgb(11 15 16 / 0.4), transparent 24%),
+    radial-gradient(ellipse at center, rgb(11 15 16 / 0.1) 30%, rgb(11 15 16 / 0.5) 100%);
+}
+
+.hero__content {
+  position: absolute;
+  inset: 0;
+  will-change: transform, opacity;
+}
+
+.hero__caption {
+  position: absolute;
+  top: max(5.5vh, env(safe-area-inset-top));
+  left: 0;
+  right: 0;
+  padding-inline: 16px;
+  text-align: center;
+  font: 500 clamp(12px, 1.45vw, 28px) / 1.4 var(--font-sub);
+  letter-spacing: 0.48em;
+  text-indent: 0.48em; /* 마지막 글자 뒤 자간만큼 밀어 가운데를 맞춘다 */
+  text-shadow: 0 1px 3px rgb(11 15 16 / 0.85), 0 0 10px rgb(11 15 16 / 0.7);
+  animation: fade 0.5s ease-out 1.7s both;
+}
+
+/* 처음 몇 초가 지나면 아래 문구로 자리를 넘긴다 */
+.hero.is-docked .hero__caption,
+.hero.is-docked .hero__sub {
+  opacity: 0;
+  transition: opacity 0.6s ease-out;
+}
+
+.hero__role {
+  position: absolute;
+  left: var(--edge);
+  bottom: max(var(--edge), env(safe-area-inset-bottom));
+  font: 500 clamp(13px, 1.15vw, 20px) / 1.4 var(--font-sub);
+  letter-spacing: 0.24em;
+  text-shadow: 0 1px 3px rgb(11 15 16 / 0.85), 0 0 10px rgb(11 15 16 / 0.7);
+  opacity: 0;
+  transition: opacity 0.7s ease-out 0.9s;
+}
+
+.hero.is-docked .hero__role {
+  opacity: 1;
+}
+
+/* 다시 온 사람은 오프닝 없이 바로 */
+.hero.is-instant .logo,
+.hero.is-instant .hero__role,
+.hero.is-instant .hero__caption,
+.hero.is-instant .hero__sub {
+  transition: none;
+  animation: none;
+}
+
+.hero__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 2vh, 24px);
+  padding-top: 5vh;
+}
+
+.logo {
+  position: relative;
+  transform-origin: 0 0;
+  transition: transform 1.4s var(--ease-draw);
+  width: min(64svh, 82vw, 680px);
+  aspect-ratio: 1;
+  container-type: inline-size;
+}
+
+.logo__cube {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.logo__cube line {
+  stroke: var(--cream);
+  stroke-linecap: round;
+  stroke-dasharray: 1 1;
+  animation: draw 1.1s var(--ease-draw) calc(0.5s + var(--order) * 0.12s) both;
+}
+
+.logo__cube.is-drawn line {
+  stroke-dasharray: none;
+  animation: none;
+}
+
+.logo__name {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font: 900 17cqw / 0.98 var(--font-name);
+  letter-spacing: 0.03em;
+  -webkit-text-stroke: 0.15em var(--deep);
+  paint-order: stroke fill;
+  animation: focus-in 0.6s var(--ease-out) 1.3s both;
+}
+
+.hero__sub {
+  font: 500 clamp(12px, 1.45vw, 28px) / 1.4 var(--font-sub);
+  letter-spacing: 0.48em;
+  margin-right: -0.48em; /* 마지막 글자 뒤 자간만큼 당겨 가운데를 맞춘다 */
+  white-space: nowrap;
+  text-shadow: 0 1px 3px rgb(11 15 16 / 0.85), 0 0 10px rgb(11 15 16 / 0.7);
+  animation: settle 0.7s var(--ease-out) 1.9s both;
+}
+
+/* 필름 질감 */
+.film {
+  pointer-events: none;
+}
+
+.film--grain {
+  background-size: 320px 320px;
+}
+
+.film--flicker {
+  background: #000;
+  opacity: 0;
+}
+
+/* 오른쪽 위 메뉴. 아래로 내려가도 따라온다 */
+.menu-button {
+  position: fixed;
+  top: max(calc(var(--edge) - 12px), env(safe-area-inset-top));
+  right: max(calc(var(--edge) - 12px), env(safe-area-inset-right));
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: var(--cream);
+  font: 500 clamp(13px, 1.05vw, 18px) / 1 var(--font-sub);
+  letter-spacing: 0.24em;
+  text-shadow: 0 1px 3px rgb(11 15 16 / 0.85), 0 0 10px rgb(11 15 16 / 0.7);
+  cursor: pointer;
+  animation: fade 0.5s ease-out 2.2s both;
+}
+
+.menu-button__icon,
+.menu-button__icon::after {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: currentColor;
+  box-shadow: 0 0 6px rgb(11 15 16 / 0.6);
+  transition: transform 0.35s var(--ease-out);
+}
+
+.menu-button__icon {
+  position: relative;
+  transform: translateY(-4px);
+}
+
+.menu-button__icon::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+}
+
+.menu-button[aria-expanded="true"] .menu-button__icon {
+  transform: translateY(0) rotate(45deg);
+}
+
+.menu-button[aria-expanded="true"] .menu-button__icon::after {
+  transform: translateY(-8px) rotate(-90deg);
+}
+
+.menu-button:focus-visible,
+.menu a:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 2px;
+}
+
+/* 메뉴: 바랜 검정 위에 히어로와 같은 입자, 가장자리가 어두워지는 비네트, 아주 옅은 깜빡임 */
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  padding: var(--edge);
+  background:
+    radial-gradient(ellipse at 40% 45%, transparent 35%, rgb(5 7 7 / 0.55) 100%),
+    linear-gradient(165deg, rgb(37 38 33 / 0.97), rgb(20 23 22 / 0.98) 55%, rgb(13 16 16 / 0.99));
+  animation: develop-in 0.5s var(--ease-out) both;
+}
+
+.menu::before,
+.menu::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.menu::before {
+  background-image: var(--film-grain, none);
+  background-size: 320px 320px;
+  opacity: 0.9;
+  animation: grain-jump 0.5s steps(1) infinite;
+}
+
+.menu::after {
+  background: #000;
+  animation: flicker 0.75s steps(1) infinite;
+}
+
+.menu[hidden] {
+  display: none;
+}
+
+.menu__list {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu__list li {
+  animation: focus-in 0.6s var(--ease-out) calc(0.12s + var(--i) * 0.07s) both;
+}
+
+.menu__no {
+  align-self: flex-start;
+  margin-top: 0.9em;
+  min-width: 2.2em;
+  font: 500 clamp(11px, 0.85vw, 13px) / 1 var(--font-sub);
+  letter-spacing: 0.16em;
+  opacity: 0.6;
+}
+
+.menu__list a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6em;
+  min-height: 44px;
+  padding: 0.15em 0;
+  color: var(--cream);
+  font: 600 clamp(30px, 5vw, 72px) / 1.2 var(--font-ko);
+  text-decoration: none;
+  opacity: 0.62;
+  transition: opacity 0.25s, transform 0.4s var(--ease-out);
+}
+
+.menu__list a:hover,
+.menu__list a:focus-visible {
+  opacity: 1;
+  transform: translateX(0.12em);
+}
+
+.menu__list small {
+  font: 500 clamp(11px, 0.9vw, 14px) / 1 var(--font-sub);
+  letter-spacing: 0.2em;
+}
+
+html.has-menu {
+  overflow: hidden;
+}
+
+/* 아이콘이 화면 여백에 맞고, 왼쪽 아래 문구와 같은 높이에 서게 둔다 */
+.hero__toggle {
+  position: absolute;
+  right: max(calc(var(--edge) - 15px), env(safe-area-inset-right));
+  bottom: max(calc(var(--edge) - 11px), env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: none;
+  color: var(--cream);
+  cursor: pointer;
+  opacity: 0.85;
+  transition: opacity 0.2s;
+  animation: fade 0.5s ease-out 2.2s both;
+}
+
+.hero__toggle svg {
+  grid-area: 1 / 1;
+  pointer-events: none;
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+  filter: drop-shadow(0 1px 3px rgb(11 15 16 / 0.85));
+}
+
+.hero__toggle-play,
+.hero__toggle.is-paused .hero__toggle-pause {
+  display: none;
+}
+
+.hero__toggle.is-paused .hero__toggle-play {
+  display: block;
+}
+
+.hero__toggle:hover {
+  opacity: 1;
+}
+
+.hero__toggle:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: -4px;
+}
+
+/* 배경 음악: 영상 멈춤 버튼 바로 왼쪽. 프로젝트 구간에서도 끌 수 있게 화면에 고정한다 */
+.sound {
+  --gauge: 72px;
+  position: fixed;
+  right: calc(max(calc(var(--edge) - 15px), env(safe-area-inset-right)) + 44px);
+  bottom: max(calc(var(--edge) - 11px), env(safe-area-inset-bottom));
+  z-index: 5; /* 메뉴(10)보다 아래 */
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding-right: 8px;
+  color: var(--cream);
+  opacity: 0.85;
+  filter: drop-shadow(0 1px 3px rgb(11 15 16 / 0.85));
+  transition: opacity 0.2s, transform 0.4s var(--ease-out);
+  animation: fade 0.5s ease-out 2.2s both;
+}
+
+.sound.is-alone {
+  transform: translateX(36px);
+}
+
+.sound:hover {
+  opacity: 1;
+}
+
+.sound__button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.sound__button svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sound__body {
+  fill: currentColor;
+}
+
+.sound__wave,
+.sound.is-on .sound__off {
+  display: none;
+}
+
+.sound.is-on .sound__wave {
+  display: block;
+}
+
+.sound__range {
+  appearance: none;
+  width: var(--gauge);
+  height: 44px;
+  margin: 0;
+  background: linear-gradient(currentColor, currentColor) left center / calc(5px + (100% - 10px) * var(--level, 0.6)) 2px no-repeat,
+    linear-gradient(rgb(245 240 224 / 0.35), rgb(245 240 224 / 0.35)) center / 100% 2px no-repeat;
+  color: inherit;
+  cursor: pointer;
+  touch-action: none; /* 게이지를 끌 때 화면이 같이 밀리지 않게 */
+}
+
+.sound__range::-webkit-slider-thumb {
+  appearance: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--cream);
+}
+
+.sound__range::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--cream);
+}
+
+.sound__button:focus-visible,
+.sound__range:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: -4px;
+}
+
+@keyframes develop {
+  from {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes draw {
+  from {
+    opacity: 0;
+    stroke-dashoffset: 1;
+  }
+  10% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes focus-in {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    letter-spacing: 0.8em;
+  }
+}
+
+@keyframes develop-in {
+  from {
+    opacity: 0;
+    filter: brightness(1.6) contrast(0.8); /* 빛이 들어갔다 가라앉는 인화 느낌 */
+  }
+}
+
+@keyframes grain-jump {
+  0% { background-position: 0 0; }
+  17% { background-position: -87px 41px; }
+  33% { background-position: 53px -112px; }
+  50% { background-position: -140px -23px; }
+  67% { background-position: 98px 131px; }
+  83% { background-position: -31px 77px; }
+}
+
+@keyframes flicker {
+  0% { opacity: 0.02; }
+  25% { opacity: 0.05; }
+  50% { opacity: 0.01; }
+  75% { opacity: 0.04; }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero__caption {
+    letter-spacing: 0.3em;
+    text-indent: 0.3em;
+  }
+
+  .hero__sub {
+    letter-spacing: 0.3em;
+    margin-right: -0.3em;
+  }
+
+  .sound {
+    --gauge: 52px;
+  }
+
+  .menu-button__label {
+    display: none; /* 좁은 화면은 줄 아이콘만 */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__media,
+  .hero__caption,
+  .hero__sub,
+  .hero__toggle,
+  .sound,
+  .logo__name,
+  .logo__cube line,
+  .menu-button {
+    animation: fade 0.3s linear both;
+  }
+
+  .logo {
+    transition: none;
+  }
+
+  .menu,
+  .menu__list li {
+    animation: fade 0.2s linear both;
+  }
+
+  .menu::before,
+  .menu::after {
+    animation: none;
+  }
+
+  .logo__cube line {
+    stroke-dasharray: none;
+  }
+}

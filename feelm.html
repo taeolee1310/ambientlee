@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#eee8d8" />
+    <title>feelm, Taeo Lee 포트폴리오</title>
+    <meta name="description" content="오늘 기분을 적으면 영화 한 편을 골라 주는 서비스 feelm의 핵심 흐름" />
+    <link rel="icon" href="data:," />
+    <link rel="preload" as="font" type="font/woff2" href="/feelm/pretendard.woff2" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&family=Playfair+Display:wght@900&display=swap"
+    />
+    <link rel="stylesheet" href="/src/page.css" />
+    <link rel="stylesheet" href="/src/feelm.css" />
+  </head>
+  <body>
+    <div class="paper" aria-hidden="true"></div>
+
+    <header class="top">
+      <a href="/">TAEO LEE</a>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div>
+          <p class="intro__name">feelm</p>
+          <p class="intro__kind">감정 기반 영화 큐레이션, 사이드 프로젝트</p>
+          <h1>오늘 기분을 적으면<br />영화 한 편을 추천합니다</h1>
+        </div>
+        <dl class="facts">
+          <div>
+            <dt>프로젝트</dt>
+            <dd>원티드 커리어캠프 2기</dd>
+          </div>
+          <div>
+            <dt>맡은 일</dt>
+            <dd>UX 설계, 콘셉트, UI 디자인,<br />인터랙티브 모션 연출</dd>
+          </div>
+          <div>
+            <dt>기간</dt>
+            <dd>2026. 11 – 진행 중</dd>
+          </div>
+          <div>
+            <dt>결과</dt>
+            <dd>
+              결과를 본 39명 중 15명이<br />OTT로 보러 갔습니다
+              <small>2026년 11월 20일부터 12월 4일까지, GA 기준</small>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- Figma ver4 12/11의 기회, 문제와 가설 -->
+      <section class="chapter" aria-labelledby="ch-chance">
+        <p class="chapter__label">기회</p>
+        <h2 id="ch-chance" class="reveal">사람들은 영화 리뷰 영상의 댓글에<br />그때의 사연을 적습니다</h2>
+        <div class="chance">
+          <div class="box reveal">
+            <span class="tag">영화 리뷰 영상의 댓글</span>
+            <ul class="comments">
+              <li><p>우울함의 끝을 달릴때 이 영화를 봤어요</p><small>좋아요 1.4천</small></li>
+              <li><p>사랑하는 가족을 잃고 힘들어 할때 친한 동생이 추천해 준 영화였어요</p><small>좋아요 73</small></li>
+              <li><p>정말 힘들고 걱정됐는데 이 영화가 힘이 되어줬네요</p><small>좋아요 32</small></li>
+              <li><p>마음이 한참 힘들때 툭 치면 울거같을때 이 영화를 일부러 찾았었는데</p><small>좋아요 54</small></li>
+            </ul>
+            <p class="box__note">영상 21개, 댓글 2,071개에서 찾은 사연 126개 중 4개</p>
+          </div>
+          <i class="arrow" aria-hidden="true">→</i>
+          <div class="box reveal">
+            <span class="tag">드러난 행동</span>
+            <p class="box__big">댓글마다<br />그때의 상태와<br />본 영화가<br />짝으로 적혀 있다</p>
+          </div>
+          <i class="arrow" aria-hidden="true">→</i>
+          <div class="box reveal">
+            <span class="tag">뒤집어 보기</span>
+            <div class="flip">
+              <b>오늘의 기분</b>
+              <i aria-hidden="true">↓</i>
+              <b>맞는 영화 한 편</b>
+            </div>
+            <p class="box__ask">기분을 먼저 들으면<br />영화를 고를 수 있을까?</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter" aria-labelledby="ch-problem">
+        <p class="chapter__label">문제와 가설</p>
+        <h2 id="ch-problem" class="reveal">마음을 풀려고 영화를 찾지만,<br />찾는 길은 오늘의 기분을 묻지 않습니다</h2>
+        <div class="problem">
+          <div class="box reveal">
+            <span class="tag">영화를 보는 이유</span>
+            <p class="box__num">54.1%</p>
+            <p class="box__big">영화를 보는 목적 1위는<br />스트레스 해소와 휴식</p>
+            <p class="box__sub">이 마음이 클수록<br />OTT로 영화를 더 봅니다</p>
+          </div>
+          <i class="arrow" aria-hidden="true">→</i>
+          <div class="box reveal">
+            <span class="tag">볼 영화를 찾는 곳</span>
+            <dl class="where">
+              <div><dt>유튜브와 영상</dt><dd>34.5%</dd></div>
+              <div><dt>주변 사람</dt><dd>23.5%</dd></div>
+              <div><dt>OTT 순위 차트</dt><dd>19.2%</dd></div>
+              <div><dt>OTT 추천</dt><dd>17.1%</dd></div>
+            </dl>
+            <p class="box__big">오늘의 기분을<br />묻는 곳은 없습니다</p>
+            <p class="box__note">극장 밖에서 본 영화의 정보를 얻은 곳 (1, 2순위 합)</p>
+          </div>
+          <i class="arrow" aria-hidden="true">→</i>
+          <div class="box card--key reveal">
+            <span class="tag">가설</span>
+            <p class="box__key">오늘의 기분만<br />말해도<br />맞는 영화를<br />추천받을 수 있다</p>
+          </div>
+        </div>
+        <p class="source">영화진흥위원회 『영화콘텐츠 소비 트렌드 연구』(2026), 만 14~69세 3,000명 조사</p>
+      </section>
+
+      <section class="chapter chapter--bridge" aria-labelledby="ch-flow">
+        <p class="chapter__label">화면 흐름</p>
+        <h2 id="ch-flow" class="reveal">기분을 적는 데서 보러 가기까지,<br />단계마다 사용자의 부담 줄이기</h2>
+        <p class="bet reveal"><span class="tag">가설</span>기분을 먼저 물으면, 사용자는 끝까지 가서 OTT로 보러 갈 것이다</p>
+      </section>
+      <section class="flow" id="flow" aria-label="핵심 흐름 네 단계">
+        <div class="stage">
+          <nav class="nav" aria-label="단계 바로 가기">
+            <button type="button"><span>OTT 고르기</span><i></i></button>
+            <button type="button"><span>기분 적기</span><i></i></button>
+            <button type="button"><span>고르는 과정</span><i></i></button>
+            <button type="button"><span>추천 결과</span><i></i></button>
+          </nav>
+
+          <ol class="steps">
+            <li class="step">
+              <h2>영화마다 볼 수 있는 OTT가 달라서,<br />쓰는 곳을 첫 화면에서 먼저 물었습니다</h2>
+              <div class="proof">
+                <span>첫 배포 화면에서 받은 의견</span>
+                <p>“바로 영화 추천으로 가서 당황했어요”</p>
+              </div>
+              <ol class="points">
+                <li><b>구독한 곳 안에서 추천</b><span>쓰는 곳에 있는 영화 안에서 찾도록, 추천 전에 OTT를 묻습니다.</span></li>
+                <li><b>읽지 않고 고르기</b><span>이름 대신 이미 아는 로고를 놓고, 한 번씩 눌러 여러 곳을 고르게 했습니다.</span></li>
+                <li><b>건너뛸 수 있는 질문</b><span>고르지 않아도 '상관없어요'로 바로 넘어갑니다.</span></li>
+              </ol>
+            </li>
+            <li class="step">
+              <h2>기분은 표현하기 어려워서,<br />부담 없이 적을 수 있게 대화로 풀었습니다</h2>
+              <div class="proof">
+                <span>확인한 것</span>
+                <p>추천 요청 대부분이 예시 칩에서 시작되었습니다</p>
+              </div>
+              <ol class="points">
+                <li><b>표정이 없는 오브제</b><span>지금 기분을 그대로 적도록, 표정이 없는 오브제로 두었습니다.</span></li>
+                <li><b>문장 그대로 적어 둔 예시 칩</b><span>직접 치는 수고를 덜고 빨리 추천받도록, 예시를 문장으로 두었습니다.</span></li>
+                <li><b>입력창 안의 예시 문구</b><span>가볍게 적기 시작할 수 있도록, 예시를 일상의 말투로 두었습니다.</span></li>
+                <li><b>방향을 한 번 되묻기</b><span>입력이 길어지면 떠난다고 보고, 한 번에서 멈췄습니다.</span></li>
+              </ol>
+            </li>
+            <li class="step">
+              <h2>선정되는 과정을 보여 줘서,<br />추천된 한 편의 신뢰를 높였습니다</h2>
+              <div class="proof">
+                <span>받은 의견</span>
+                <p>“나머지 후보는 왜 제외된건가요? 믿을만한 측정방식인지 궁금해요”</p>
+              </div>
+              <ol class="points">
+                <li><b>후보 5편을 펼쳐 보여 주고</b></li>
+                <li><b>빠지는 이유를 한 편씩 보여 주기</b></li>
+                <li><b>남은 한 편이 가운데로 오기</b></li>
+              </ol>
+            </li>
+            <li class="step">
+              <h2>어떤 영화인지 먼저,<br />왜 이 영화인지 바로 다음에 보이게 했습니다</h2>
+              <ol class="points">
+                <li><b>포스터를 가장 크게</b><span>어떤 영화가 추천됐는지 헤매지 않고 바로 알 수 있게 했습니다.</span></li>
+                <li><b>줄거리보다 고른 이유를 먼저</b><span>앞 단계에서 후보가 빠지는 과정을 봤으니, 왜 이 한 편이 남았는지를 먼저 말해 줍니다.</span></li>
+                <li><b>OTT 정보를 버튼 전면에 배치</b><span>어느 OTT로 가는지 보고 싶다는 사용자 의견을 반영했습니다.</span></li>
+              </ol>
+            </li>
+          </ol>
+
+          <div class="slot" id="slot"></div>
+        </div>
+      </section>
+
+      <!-- Figma ver5 12/22의 09 기록 (배포된 탭 바와 기록 기능) -->
+      <section class="chapter" aria-labelledby="ch-journal">
+        <p class="chapter__label">기록</p>
+        <h2 id="ch-journal" class="reveal">추천받은 영화가 하루의 기록으로 남도록,<br />기록 탭을 더했습니다</h2>
+        <div class="journal">
+          <div class="journal__shots">
+            <figure class="reveal"><span class="tag">처음 들어왔을 때</span><img src="/feelm/journal-pick.webp" width="390" height="844" alt="책상 위 타자기와 '이 타자기로 쓰기' 버튼, 아래에 홈과 기록 탭 바가 있는 기록 첫 화면" loading="lazy" /></figure>
+            <figure class="reveal"><span class="tag">영화를 본 뒤</span><img src="/feelm/journal-page.webp" width="390" height="844" alt="종이 한 장에 그날의 기분, 기생충 포스터, 본 뒤의 감상이 찍힌 기록 화면" loading="lazy" /></figure>
+            <figure class="reveal"><span class="tag">영화를 고르기 전</span><img src="/feelm/journal-empty.webp" width="390" height="844" alt="영화 칸이 점선으로 비어 있고 '영화 추천받기' 버튼이 있는 기록 화면" loading="lazy" /></figure>
+          </div>
+          <ol class="journal__list reveal">
+            <li><b>홈과 기록, 두 칸의 탭 바</b><span>추천을 받는 동안에는 숨겨, 기분을 적고 고르는 흐름이 끊기지 않게 했습니다.</span></li>
+            <li><b>종이 한 장이 하루</b><span>그날 적은 기분, 고른 영화, 본 뒤의 마음이 종이 한 장에 찍힙니다.</span></li>
+            <li><b>빈 칸도 숨기지 않기</b><span>영화를 고르지 않은 날에도 칸을 비워 두고, 추천받으러 가는 길을 두었습니다.</span></li>
+            <li><b>기록은 이 기기에만</b><span>사라질 수 있는 경우를 먼저 알리고, 파일로 내보내는 길을 두었습니다.</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Figma ver4 12/11의 성과와 다음 -->
+      <section class="chapter" aria-labelledby="ch-result">
+        <p class="chapter__label">성과와 다음</p>
+        <h2 id="ch-result" class="reveal">기분을 듣고 고른 한 편,<br />결과를 본 39명 중 15명이 OTT로 보러 갔습니다</h2>
+        <div class="result">
+          <div class="box reveal">
+            <span class="tag">이용 흐름</span>
+            <ol class="funnel">
+              <li style="--w: 1"><span>방문</span><i></i><b>50명</b></li>
+              <li style="--w: 0.78"><span>결과 화면까지</span><i></i><b>39명</b></li>
+              <li style="--w: 0.3"><span>'보러 가기' 클릭</span><i></i><b>15명</b></li>
+            </ol>
+          </div>
+          <div class="box reveal">
+            <span class="tag">사용자 의견</span>
+            <div class="voices">
+              <p><span>좋았던 점</span>“OTT보고 싶은데 뭐볼까하다가 놓친적이 한두번이 아닌데 <br />제 상태에 따라 골라주니 넘 좋으네요 !!”</p>
+              <p class="voices__minor"><span>아쉬운 점</span>“기분이 그냥 쏘쏘할때는 자꾸 기분 고르라고하는데, <br />그 선택지가 없어요.”</p>
+            </div>
+            <p class="box__note voices__minor">서비스의 '의견 남기기'로 받은 6건 중</p>
+          </div>
+        </div>
+        <dl class="notes reveal">
+          <div><dt><span class="tag">다음</span></dt><dd>결과를 본 39명 중 넘어가지 않은 24명이 왜 멈췄는지가 다음 과제입니다.</dd></div>
+          <div><dt><span class="tag">한계점</span></dt><dd>11/20~12/4 GA 기준이며 사용자 50명 규모입니다. 0 to 1이라 비교할 이전 수치는 없습니다.</dd></div>
+        </dl>
+      </section>
+    </main>
+
+    <footer class="credit">
+      <p>화면은 feelm의 최종 디자인을 HTML로 옮긴 것입니다.</p>
+      <p>영화 정보와 포스터 출처는 TMDB입니다. <span lang="en">This product uses the TMDB API but is not endorsed or certified by TMDB.</span></p>
+    </footer>
+
+    <template id="phone">
+      <div class="phone" aria-hidden="true">
+        <div class="screen">
+          <!-- 1 OTT 고르기 -->
+          <div class="view" data-view="ott">
+            <p class="serif t22" style="top: 250px">어디서 보세요?</p>
+            <p class="sub t14" style="top: 290px">고른 곳에 있는 영화로 찾아 드려요.<br />여러 곳을 골라도 돼요.</p>
+            <div class="otts">
+              <span class="ott" data-ott="netflix"><img src="/feelm/netflix.svg" width="37" alt="" /><b></b></span>
+              <span class="ott" data-ott="tving"><img src="/feelm/tving.svg" width="37" alt="" /><b></b></span>
+              <span class="ott"><img src="/feelm/coupang-play.png" width="42" alt="" /></span>
+              <span class="ott"><img src="/feelm/disney-plus.svg" width="35" alt="" /></span>
+              <span class="ott"><img src="/feelm/wavve.png" width="37" alt="" /></span>
+              <span class="ott"><img src="/feelm/watcha.svg" width="37" alt="" /></span>
+            </div>
+            <div class="go"><span data-go="any">상관없어요</span><span data-go="done">다 골랐어요</span></div>
+            <p class="sub t12" style="top: 562px">나중에 언제든 바꿀 수 있어요.</p>
+          </div>
+
+          <!-- 2 기분 적기 -->
+          <div class="view" data-view="input">
+            <p class="serif t22" style="top: 250px">오늘 어떤 하루였어요?<br />딱 한 편만 골라 드릴게요.</p>
+            <p class="sub t14" style="top: 320px">지금 마음을 한 줄로 적거나, 아래에서 골라 주세요.</p>
+            <div class="chips">
+              <span class="chip" data-chip>너무 지쳤어요</span><span class="chip">기분 최고예요</span><span class="chip">아무 생각 하기 싫어요</span
+              ><span class="chip">울고 싶어요</span><span class="chip">가볍게 볼 거예요</span>
+            </div>
+            <p class="sub t12" style="top: 588px">내 OTT: <em>넷플릭스, 티빙</em></p>
+            <div class="field">
+              예) 오늘 회사에서 혼나서 너무 지쳤어요
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
+            </div>
+            <p class="sub t11" style="top: 697px">문장은 AI 추천에만 쓰고, 우리 서버에는 남기지 않아요.</p>
+            <!-- 탭 바: 12/22 배포 화면과 같은 알약 (추천을 받는 중에는 숨는다) -->
+            <div class="tabbar"><span class="is-on"><i class="ic ic--home"></i>홈</span><span><i class="ic ic--journal"></i>기록</span></div>
+          </div>
+
+          <div class="view" data-view="direction">
+            <p class="sub t14" style="top: 232px">“너무 <u>지쳤</u>어요”</p>
+            <p class="serif t20" style="top: 274px" data-rise>지금 마음이 <em class="amber">지쳐 있군요</em></p>
+            <p class="sub t13" style="top: 310px" data-rise>지금은 어떤 영화가 필요하세요?</p>
+            <div class="choice" style="top: 354px" data-rise data-choice="on">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 9H9.8M14.2 9H17.8M7.5 16.5C9 15.17 10.5 15.17 12 16.5C13.5 17.83 15 17.83 16.5 16.5" /></svg>
+              아무 생각 없이 쉬고 싶어요<b></b><i class="dots"></i>
+            </div>
+            <div class="choice" style="top: 414px" data-rise data-choice="off">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><circle cx="8" cy="7.5" r="1" /><circle cx="16" cy="7.5" r="1" /><path d="M6.5 13H17.5A5.5 5.5 0 0 1 6.5 13Z" /></svg>
+              힘을 얻고 싶어요
+            </div>
+            <div class="choice" style="top: 474px" data-rise data-choice="off">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5L8 7.3L10 9.5M14 9.5L16 7.3L18 9.5M6.5 13.5C10.17 18.5 13.83 18.5 17.5 13.5" /></svg>
+              웃고 싶어요
+            </div>
+            <p class="sub t14" style="top: 548px" data-skip>그냥 골라 주세요</p>
+            <p class="serif t18" style="top: 556px" data-finding>어울리는 영화를 찾고 있어요…</p>
+          </div>
+
+          <!-- 3 고르는 과정 -->
+          <div class="view" data-view="picking">
+            <p class="serif t18" style="top: 126px" data-comparing>후보 5편을 비교하고 있어요…</p>
+            <p class="serif t18 amber" style="top: 126px" data-chosen>한 편 골랐어요</p>
+            <p class="why" data-why="0"><strong>〈미나리〉</strong> 줄거리가 무겁게 이어져서 오늘은 뺐어요.</p>
+            <p class="why" data-why="1"><strong>〈패터슨〉</strong> 잔잔하지만 조금 길게 느껴질 수 있어요.</p>
+            <p class="why" data-why="2"><strong>〈인사이드 아웃〉</strong> 감정이 크게 오가서 이번엔 뺐어요.</p>
+            <p class="why" data-why="3"><strong>〈월터의 상상은 현실이 된다〉</strong><br />모험이 커서 쉬기보다는 힘이 들 수 있어요.</p>
+            <span class="gauge"><i></i></span>
+          </div>
+
+          <!-- 4 추천 결과. 포스터 카드는 3단계에서 남은 카드가 그대로 이어진다 -->
+          <div class="view" data-view="result">
+            <div class="ambient"></div>
+            <p class="serif message" data-rise>오늘은 이야기를 따라가느라 애쓰지<br />않아도 되는 영화로 골라 봤어요.</p>
+            <div class="panel" data-rise>
+              <h3>고른 이유</h3>
+              <p>마음이 바쁘고 복잡할 때, 천천히 쉬어가기 좋은 영화예요. 사계절 밥상이 조용히 마음을 데워 줘요.</p>
+              <h3>줄거리 <small>2018년 개봉</small></h3>
+              <p class="plot">
+                서울에서 임용고시를 준비하던 혜원은 어느 겨울, 문득 짐을 챙겨 고향 미성리로 향한다. 집에 도착한 그녀가 가장 먼저 한 일은 꽝꽝 언 땅에 묻힌 배추를
+                꺼내 얼큰한 배춧국을 끓여먹는 것. 그날부터 혜원의 자급자족 농촌 라이프가 시작된다. 잠깐 쉬다가 금방 올라갈 거라고 믿었지만, 계절…
+              </p>
+            </div>
+            <div class="more" data-rise>다른 후보도 고민했어요</div>
+          </div>
+
+          <div class="deck">
+            <div class="card" data-card="1" style="--tint: 50 38 69"><img src="/feelm/paterson.jpg" alt="" /><span>패터슨</span><b></b></div>
+            <div class="card" data-card="2" style="--tint: 35 24 85"><img src="/feelm/insideout.jpg" alt="" /><span>인사이드 아웃</span><b></b></div>
+            <div class="card" data-card="3" style="--tint: 38 65 69"><img src="/feelm/walter.jpg" alt="" /><span>월터의 상상은 현실이 된다</span><b></b></div>
+            <div class="card" data-card="pick" style="--tint: 52 66 37">
+              <img src="/feelm/forest.jpg" alt="" /><span data-title>리틀 포레스트</span>
+              <small data-meta>★ 7.6<i>TMDB 193명</i><i>103분</i><i>드라마</i></small><b></b>
+            </div>
+            <div class="card" data-card="0" style="--tint: 69 63 38"><img src="/feelm/minari.jpg" alt="" /><span>미나리</span><b></b></div>
+          </div>
+
+          <div class="orb"><div><i></i><i></i><i></i></div></div>
+
+          <div class="bar">
+            <div class="bar__row">
+              <span><em><img src="/feelm/netflix.svg" width="37" alt="" /></em>보러 가기</span>
+              <span><em><img src="/feelm/tving.svg" width="37" alt="" /></em>보러 가기</span>
+              <span><em><img src="/feelm/watcha.svg" width="37" alt="" /></em>보러 가기</span>
+            </div>
+            <div class="bar__dots"><i></i><i></i><i></i></div>
+          </div>
+
+          <div class="touch"></div>
+        </div>
+      </div>
+    </template>
+
+    <script type="module" src="/src/feelm.js"></script>
+  </body>
+</html>

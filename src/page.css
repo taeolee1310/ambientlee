@@ -1,0 +1,41 @@
+/* 포트폴리오 안에서 페이지를 넘길 때: 필름이 어두워졌다가 다음 장면이 인화되듯 밝아진다.
+   지원하지 않는 브라우저(파이어폭스 등)는 지금처럼 바로 넘어간다. */
+@view-transition {
+  navigation: auto;
+}
+
+/* 두 장면 사이에 비는 순간은 검정으로 */
+::view-transition {
+  background: #0b0f10;
+}
+
+::view-transition-old(root) {
+  animation: page-out 0.42s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: page-in 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: scale(0.985);
+    filter: brightness(0.45);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: scale(1.015);
+    filter: brightness(1.5) contrast(0.85);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}

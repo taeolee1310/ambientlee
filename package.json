@@ -1,0 +1,14 @@
+{
+  "name": "taeo-portfolio",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5180 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 5181 --strictPort"
+  },
+  "devDependencies": {
+    "vite": "^8.4.4"
+  }
+}
